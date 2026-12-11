@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
-import ComingSoonPage from "@/components/coming-soon-page";
+import LegalPage from "@/components/legal-page";
+import { LEGAL } from "@/lib/legal/entity";
+import { PRIVACY } from "@/lib/legal/privacy";
+import { isDraft } from "@/lib/legal/text";
 
 export const metadata: Metadata = {
-  title: "Privacy — Huewy",
-  robots: { index: false },
+  title: "Privacy policy — Huewy",
+  robots: { index: !isDraft(PRIVACY, LEGAL) },
 };
 
 export default function PrivacyPage() {
-  return <ComingSoonPage title="Privacy" />;
+  return <LegalPage doc={PRIVACY} other={{ href: "/terms", label: "Protection terms" }} />;
 }
