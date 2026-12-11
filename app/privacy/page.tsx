@@ -10,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPage() {
-  return <LegalPage doc={PRIVACY} other={{ href: "/terms", label: "Protection terms" }} />;
+  return <LegalPage doc={PRIVACY} other={{ href: "/terms", label: "Terms" }} />;
 }
