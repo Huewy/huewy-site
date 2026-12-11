@@ -4,6 +4,10 @@
 //   of the services behind Huewy (CLAUDE.md, Marcus 9 Nov). Stripe stays named in section 3 because
 //   card details are entered on its page.
 // - Internal notes in [square brackets] and the "Launch defaults" and "Changes" sections are left out.
+// - Fixed to match the app: no reviewer photos are stored; review requests are sent from the
+//   owner's own phone, not by Huewy; Google sign-in also gives a profile picture; filing records
+//   kept after deletion include the owner's email, the reported reviews and case messages (D52).
+// - The ABN clause shows only once there is an ABN (D38: none until the first paying customer).
 // - Section 11 says what the app and site actually use (sign-in cookies; cookieless visit counts on
 //   huewy.com) in place of "[list tools once confirmed]".
 // Identical copies: huewy-app src/lib/legal/ and huewy-site lib/legal/. Change both together.
@@ -17,7 +21,7 @@ export const PRIVACY: LegalDoc = {
     {
       h: "1. Who we are",
       blocks: [
-        'Huewy ("Huewy", "we", "us") is run by {{ownerName}}, a sole trader based in Melbourne, Victoria, ABN {{abn}}, trading as Huewy. Huewy monitors and grades online reviews for businesses, drafts review replies, helps businesses ask their customers for reviews, and prepares and files reports about reviews that appear to break a platform\'s policies or the law.',
+        'Huewy ("Huewy", "we", "us") is run by {{ownerName}}, a sole trader based in Melbourne, Victoria{{abn?}}, trading as Huewy. Huewy monitors and grades online reviews for businesses, drafts review replies, helps businesses ask their customers for reviews, and prepares and files reports about reviews that appear to break a platform\'s policies or the law.',
         "Contact for privacy questions or complaints: [hello@huewy.com](mailto:hello@huewy.com).",
         "This policy explains how we collect, use, hold and disclose personal information. We handle personal information in line with the Australian Privacy Principles in the Privacy Act 1988 (Cth), and do so whether or not the Act applies to us.",
       ],
@@ -28,8 +32,8 @@ export const PRIVACY: LegalDoc = {
         {
           ul: [
             "**Customers and their staff:** people who sign up, use Huewy, or ask us to report a review.",
-            "**Reviewers:** people who have posted public reviews about our customers' businesses. We handle the public review text, rating, date, any photos, and the public name shown with the review.",
-            "**Our customers' own customers:** people a business adds to Huewy so it can ask them for a review (name, phone number or email, and whether a request was sent). The business is responsible for telling its customers it uses Huewy to ask for reviews. Every request we send names the business and includes a way to opt out.",
+            "**Reviewers:** people who have posted public reviews about our customers' businesses. We handle the public review text, rating, date, and the public name shown with the review.",
+            "**Our customers' own customers:** people a business adds to Huewy so it can ask them for a review (name, phone number or email, and whether a request was sent). The business is responsible for telling its customers it uses Huewy to ask for reviews. Huewy writes every request so it names the business and says how to opt out.",
             "**Website visitors** and people who join our waitlist.",
           ],
         },
@@ -40,9 +44,9 @@ export const PRIVACY: LegalDoc = {
       blocks: [
         {
           ul: [
-            "**Account details:** name, email address, business name, the Google listing you choose, and, if you give it, the first name you sign replies with. Source: you, or Google if you sign in with Google (we receive your name and email address only).",
+            "**Account details:** name, email address, business name, the Google listing you choose, and, if you give it, the first name you sign replies with. Source: you, or Google if you sign in with Google (we receive your name, email address and profile picture only).",
             "**Business listing and review data:** your listing's public details, rating and reviews. Source: public review pages, collected through our review-data provider. We do not need access to your Google Business Profile account to do this.",
-            "**Reviewer information:** public reviewer name, review text, rating, date and photos. Source: public review pages.",
+            "**Reviewer information:** public reviewer name, review text, rating and date. Source: public review pages.",
             "**Report and case records:** the reviews you ask us to report, the facts you confirm, your authorisation, the grounds, text and route of each filing, its reference, dates, what the platform told us, and the outcome. Source: you, the platform, our own work.",
             "**Ownership evidence:** how we checked that you run the business (a screenshot or screen-share, an email from the business's domain, or a note of a call to the listed number), who checked it and when. Source: you, our own work.",
             "**Your customers' details:** names, phone numbers or emails you add for review requests, the request text, and request events (sent, opened link). Source: you.",
@@ -95,7 +99,7 @@ export const PRIVACY: LegalDoc = {
     {
       h: "7. Google sign-in",
       blocks: [
-        "If you sign in with Google, we receive only your name and email address, and use them only to create and secure your account. We do not access your Google Business Profile account.",
+        "If you sign in with Google, we receive only your name, email address and profile picture, and use them only to create and secure your account. We do not access your Google Business Profile account.",
       ],
     },
     {
@@ -108,7 +112,7 @@ export const PRIVACY: LegalDoc = {
       h: "9. How long we keep it",
       blocks: [
         "While your account is open, we keep what we need to provide the service.",
-        "If you delete your account and we have filed reports for your business, we keep only the records we need to stand behind those reports: your authorisation, the ownership evidence, the facts statements you confirmed, the filings and their audit log, including your name. Only Huewy staff can see them, and we keep them for 7 years. Everything else is deleted straight away: your login, your customers' names and phone numbers, drafts, cached reviews and settings.",
+        "If you delete your account and we have filed reports for your business, we keep only the records we need to stand behind those reports: your authorisation, the ownership evidence, the facts statements you confirmed, the reviews you reported, the filings, the messages and updates about each case, and their audit log, including your name and email address. Only Huewy staff can see them, and we keep them for 7 years. Everything else is deleted straight away: your login, your customers' names and phone numbers, drafts, cached reviews and settings.",
         "If we have filed no reports for your business, we delete everything when you delete your account.",
         "Reviewer information that is not part of a filing record is deleted within 90 days of no longer being needed for monitoring.",
       ],

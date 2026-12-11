@@ -1,6 +1,8 @@
 // Huewy Protection terms, version 1 (Drive > Huewy OS > Legal, 10 Dec 2026; D47, D60), as published.
 // Not reviewed by a lawyer (D58). For publishing, the "Notes for Marcus" section is left out and
-// section 10 links the published privacy policy. When version 1 is added to terms_versions for
+// section 10 links the published privacy policy. Fixed to match the app: requests are sent from the
+// owner's phone (s9); records kept after deletion (s10, D52). ABN clause only once there is one (D38).
+// Section 4.4/5 promise a per-request confirmation for the legal form: see the PR (not built yet). When version 1 is added to terms_versions for
 // in-app acceptance (not done here: it is data), its body should match this text.
 // Identical copies: huewy-app src/lib/legal/ and huewy-site lib/legal/. Change both together.
 import type { LegalDoc } from "./text";
@@ -17,7 +19,7 @@ export const TERMS: LegalDoc = {
     {
       h: "1. Who we are",
       blocks: [
-        'Huewy is run by {{ownerName}}, a sole trader based in Melbourne, Victoria, ABN {{abn}}, trading as Huewy. In these terms, "we" means Huewy and "you" means the business you connected and the person accepting for it.',
+        'Huewy is run by {{ownerName}}, a sole trader based in Melbourne, Victoria{{abn?}}, trading as Huewy. In these terms, "we" means Huewy and "you" means the business you connected and the person accepting for it.',
       ],
     },
     {
@@ -103,7 +105,7 @@ export const TERMS: LegalDoc = {
       blocks: [
         {
           ul: [
-            "You are responsible for having each customer's consent before you text or email them, and for following the Spam Act 2003. Each request we send for you names your business and includes a way to opt out, and we stop sending to anyone who opts out.",
+            "You are responsible for having each customer's consent before you text or email them, and for following the Spam Act 2003. Huewy writes each request so it names your business and says how to opt out. Once you record that someone opted out, Huewy won't let you ask them again.",
             "Ask every customer the same way. Don't offer anything in return for a review and don't only ask happy customers, as Google's policies don't allow this.",
           ],
         },
@@ -112,7 +114,7 @@ export const TERMS: LegalDoc = {
     {
       h: "10. Your data",
       blocks: [
-        "We store your listing details, the reviews we fetch, your requests, case records, and the evidence you upload. We use them to provide Protection, and we don't sell them. See our [privacy policy](/privacy). If you delete your account and we have filed reports for your business, we keep only the records we need to stand behind those reports (your authorisation, ownership evidence, the facts you confirmed, the filings and their log, including your name), visible only to Huewy staff, for 7 years. Everything else is deleted straight away. If we filed no reports, we delete everything.",
+        "We store your listing details, the reviews we fetch, your requests, case records, and the evidence you upload. We use them to provide Protection, and we don't sell them. See our [privacy policy](/privacy). If you delete your account and we have filed reports for your business, we keep only the records we need to stand behind those reports (your authorisation, ownership evidence, the facts you confirmed, the reviews you reported, the filings, the messages and updates about each case, and their log, including your name and email address), visible only to Huewy staff, for 7 years. Everything else is deleted straight away. If we filed no reports, we delete everything.",
       ],
     },
     {

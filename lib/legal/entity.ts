@@ -5,7 +5,7 @@
 export const LEGAL = {
   /** Marcus's full legal name, as on the ABN. */
   ownerName: "",
-  /** ABN, once registered (D38). */
+  /** ABN, once registered (D38). Optional: the clause is left out while empty. */
   abn: "",
   /** Date the privacy policy is published, e.g. "12 December 2026". */
   privacyUpdated: "",

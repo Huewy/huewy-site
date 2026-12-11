@@ -15,7 +15,7 @@ function Text({ src }: { src: string }) {
           return p.href.startsWith("/") ? (
             <Link key={i} href={p.href}>{p.v}</Link>
           ) : (
-            <a key={i} href={p.href} {...(p.href.startsWith("http") ? { rel: "noopener" } : {})}>{p.v}</a>
+            <a key={i} href={p.href}>{p.v}</a>
           );
         return <span key={i}>{p.v}</span>;
       })}

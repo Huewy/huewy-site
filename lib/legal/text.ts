@@ -1,6 +1,7 @@
 // The legal pages are written as plain data with a tiny inline syntax, so the same files can be
 // rendered by the app and by huewy.com: **bold**, [text](href), {{fact}} (filled from LEGAL) and,
-// after filling, [[placeholder]] for a fact still to be added. Pure: no React, unit-tested.
+// {{fact?}} (optional, left out while empty), and after filling, [[placeholder]] for a fact still
+// to be added. Not nested: no links inside bold, no ")" in an href. Pure: no React, unit-tested.
 import { PLACEHOLDER_LABELS, type LegalFacts } from "./entity";
 
 export type Block = string | { ul: string[] } | { ol: string[] };
@@ -9,12 +10,24 @@ export type LegalDoc = { title: string; updatedKey: keyof LegalFacts; intro: Blo
 
 export type Inline = { t: "text"; v: string } | { t: "b"; v: string } | { t: "link"; v: string; href: string } | { t: "ph"; v: string };
 
-/** Replace {{fact}} with its value, or with a [[placeholder]] when it is still empty. */
+/** Optional facts: {{abn?}} becomes ", ABN <abn>" once set, and nothing while empty. */
+const OPTIONAL: Partial<Record<keyof LegalFacts, (v: string) => string>> = { abn: (v) => `, ABN ${v}` };
+
+/**
+ * Replace {{fact}} with its value, or with a [[placeholder]] when it is still empty. Facts are
+ * filled before markup is read, so a fact value must be plain text (no **, [ or ]).
+ */
 export function fill(s: string, facts: LegalFacts): string {
-  return s.replace(/\{\{(\w+)\}\}/g, (_, k: string) => {
-    if (!(k in facts)) throw new Error(`Unknown legal fact {{${k}}}`);
+  return s.replace(/\{\{(\w+)(\?)?\}\}/g, (_, k: string, opt?: string) => {
+    if (!Object.hasOwn(facts, k)) throw new Error(`Unknown legal fact {{${k}}}`);
     const key = k as keyof LegalFacts;
     const v = facts[key].trim();
+    if (/[*[\]]/.test(v)) throw new Error(`Legal fact ${k} must be plain text`);
+    if (opt) {
+      const fmt = OPTIONAL[key];
+      if (!fmt) throw new Error(`{{${k}?}} is not an optional fact`);
+      return v ? fmt(v) : "";
+    }
     return v || `[[To be added: ${PLACEHOLDER_LABELS[key]}]]`;
   });
 }
