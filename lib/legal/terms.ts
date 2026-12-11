@@ -2,8 +2,10 @@
 // Not reviewed by a lawyer (D58). For publishing, the "Notes for Marcus" section is left out and
 // section 10 links the published privacy policy. Fixed to match the app: requests are sent from the
 // owner's phone (s9); records kept after deletion (s10, D52). ABN clause only once there is one (D38).
-// Section 4.4/5 promise a per-request confirmation for the legal form: see the PR (not built yet). When version 1 is added to terms_versions for
-// in-app acceptance (not done here: it is data), its body should match this text.
+// Sections 4-5 (11 Dec 2026, Marcus's change note on D60/D47): the owner's request (the swipe, or
+// Request report, with the facts statement) is the per-request authority; no separate step after it.
+// Version 1 is in terms_versions (migration 20261211150000_request_authority.sql) with this text
+// as its body, as written here (facts left as {{tokens}}); tests/request-authority.test.ts keeps them identical.
 // Identical copies: huewy-app src/lib/legal/ and huewy-site lib/legal/. Change both together.
 import type { LegalDoc } from "./text";
 
@@ -52,10 +54,11 @@ export const TERMS: LegalDoc = {
       blocks: [
         {
           ol: [
-            "You ask us to report a review in the app and confirm the facts you give us.",
+            "You ask us to report a review in the app: you swipe it (or tap Request report), confirm the facts you give us and press Request report. That request is your authorisation under section 5 for that review, including Google's legal removal form. We won't ask you for a separate confirmation before we file.",
             "You can cancel the request within 24 hours. We won't file anything before that window ends.",
             "We check the review and your business's ownership (section 7). We may decline a request if we don't think the review plausibly breaks Google's policies or the law. We won't report a review just because it is negative.",
-            "We choose the route we think is best for that review, for example a policy report, Google's legal removal form, Google's extortion report, or steps you take yourself with our guidance. We only file Google's legal removal form for your business after you confirm the authorisation in section 5 for that request. Filing it is not legal advice, and we don't give legal advice.",
+            "We choose the route we think is best for that review, for example a policy report, Google's legal removal form, Google's extortion report, or steps you take yourself with our guidance. Filing Google's legal removal form for you is not legal advice, and we don't give legal advice.",
+            "If we use Google's legal removal form, Google may publish our explanation (not your personal details) on the Lumen database.",
             "We keep you updated in the app, including what Google tells us.",
           ],
         },
@@ -68,11 +71,12 @@ export const TERMS: LegalDoc = {
         {
           ul: [
             "to submit policy reports, appeals and other requests through Google's reporting channels about reviews on your business's listing;",
-            "where you confirm it for a request, to submit Google's legal removal form in your business's name, on the basis of the facts you give us and that your business is the party affected by the review;",
+            "to submit Google's legal removal form in your business's name for a review you ask us to report, on the basis of the facts you give us and that your business is the party affected by the review;",
             "to include in those submissions the facts, documents and evidence you give us;",
             "to communicate with Google about those submissions.",
           ],
         },
+        "Each request you make in the app is your authorisation for that review. We keep a record of it: who made it and when, the review, the policy ground, the facts you confirmed and the version of these terms you had accepted.",
         "This permission continues while you are on Protection. Cancelling a request, or ending Protection, withdraws it for anything not yet filed. Submissions already made can't always be withdrawn.",
       ],
     },

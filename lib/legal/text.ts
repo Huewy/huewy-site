@@ -67,3 +67,14 @@ export function allText(doc: LegalDoc, facts: LegalFacts): string[] {
 export function isDraft(doc: LegalDoc, facts: LegalFacts): boolean {
   return allText(doc, facts).some((s) => s.includes("[[To be added"));
 }
+
+/**
+ * The document as plain source text (markup and {{fact}} tokens left as written), one block per
+ * paragraph: the body stored in terms_versions, so the accepted version can be shown later word
+ * for word. Facts stay as tokens so filling entity.ts doesn't change what version 1 says.
+ */
+export function sourceText(doc: LegalDoc): string {
+  const block = (b: Block) =>
+    typeof b === "string" ? b : "ul" in b ? b.ul.map((s) => `- ${s}`).join("\n") : b.ol.map((s, i) => `${i + 1}. ${s}`).join("\n");
+  return [doc.title, ...doc.intro.map(block), ...doc.sections.flatMap((sec) => [sec.h, ...sec.blocks.map(block)])].join("\n\n");
+}
