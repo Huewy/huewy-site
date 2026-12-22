@@ -6,9 +6,9 @@ const nunito = Nunito({ subsets: ['latin'], variable: '--font-nunito' })
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Huewy — More genuine reviews. Fewer fake and abusive ones.',
+  title: 'Huewy: got an unfair Google review? We’ll fight it for you.',
   description:
-    "Huewy asks every customer for a review, and reports the reviews that break the rules on Google, Yelp, Trustpilot and more. Removal is never guaranteed — the platform decides. Launching soon for Australian businesses.",
+    "Share the link. Huewy shows you your odds, writes the strongest honest case and reports it to Google for you. Free while we test. Removal is never guaranteed.",
   metadataBase: new URL('https://huewy.com'),
   icons: {
     icon: [
@@ -20,9 +20,9 @@ export const metadata: Metadata = {
   },
   manifest: '/site.webmanifest',
   openGraph: {
-    title: 'Huewy — More genuine reviews. Fewer fake and abusive ones.',
+    title: 'Huewy: got an unfair Google review? We’ll fight it for you.',
     description:
-      "Asks every customer for a review, and reports the reviews that break the rules on Google, Yelp, Trustpilot and more. Removal is never guaranteed — the platform decides.",
+    "Share the link. Huewy shows you your odds, writes the strongest honest case and reports it to Google for you. Free while we test. Removal is never guaranteed.",
     url: 'https://huewy.com',
     siteName: 'Huewy',
     images: [{ url: '/og.png', width: 1200, height: 630 }],

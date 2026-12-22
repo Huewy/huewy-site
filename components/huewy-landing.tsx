@@ -5,18 +5,12 @@ import {
   ArrowRight,
   Bell,
   Check,
-  Flag,
-  Mail,
+  Link2,
   Menu,
-  MessageSquareText,
-  QrCode,
-  Search,
-  Send,
+  PenLine,
+  Scale,
   ShieldCheck,
-  Smartphone,
-  UserCheck,
   X,
-  ChartLine,
 } from "lucide-react";
 import { joinWaitlist } from "@/app/actions/waitlist";
 
@@ -24,94 +18,82 @@ const HUEWY_WORDMARK = "/brand/huewy-wordmark-large.png";
 const HUEWY_ICON = "/brand/huewy-icon.png";
 const CONTACT_EMAIL = "hello@huewy.com";
 
-const platforms = [
-  { name: "Google Business Profile", slug: "google-business", live: true },
-  { name: "Yelp", slug: "yelp", live: true },
-  { name: "Trustpilot", slug: "trustpilot", live: true },
-  { name: "Tripadvisor", slug: "tripadvisor", live: true },
-  { name: "Airbnb", slug: "airbnb", live: true },
-  { name: "Glassdoor", slug: "glassdoor", live: true },
-];
+// The app's address. Until it is set, every "Start a case" button opens the waitlist instead,
+// so this page never sends anyone to a form that isn't open.
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "";
 
 const steps = [
   {
-    icon: Search,
-    title: "Scan",
-    body: "Huewy checks your reviews and looks for ones that may break the platform's policies.",
+    icon: Link2,
+    title: "Share the link",
+    body: "Paste the link to the Google review and tell us, in a line, why it's unfair.",
+  },
+  {
+    icon: Scale,
+    title: "See your odds",
+    body: "We check it against Google's rules. You see Strong, Possible or Weak, and the reason why.",
+  },
+  {
+    icon: PenLine,
+    title: "We make your case",
+    body: "Huewy writes the strongest honest argument it can. A person checks it, then files it with Google.",
   },
   {
     icon: Bell,
-    title: "Alert",
-    body: "We tell you when a review is flagged, and which policy it may breach.",
+    title: "We keep watch",
+    body: "We check whether the review is still up, and email you when something changes.",
   },
-  {
-    icon: Flag,
-    title: "Request",
-    body: "If you want it reported, request it in one tap. You have 24 hours to cancel.",
-  },
-  {
-    icon: UserCheck,
-    title: "A person checks and files",
-    body: "A Huewy team member reviews it. If there's a genuine policy breach, they file it through the platform's official process. If not, we decline it.",
-  },
-  {
-    icon: ChartLine,
-    title: "Track the result",
-    body: "See where each report is up to. The platform makes the final decision.",
-  },
+];
+
+const grades = [
+  { name: "Strong", tone: "strong", body: "It looks like it breaks one of Google's rules, and we can point to where." },
+  { name: "Possible", tone: "possible", body: "There's an argument to make, but Google could go either way." },
+  { name: "Weak", tone: "weak", body: "The odds are low, and we'll tell you why. You can still send it in, and we'll still make your best case." },
 ];
 
 const whyItems = [
   {
-    title: "White-hat only",
-    body: "We only use each platform's official reporting channels. No fake accounts, no mass flagging, no workarounds.",
+    title: "Straight about your odds",
+    body: "You see how strong your case is before anything goes to Google.",
   },
   {
-    title: "A person checks every filing",
-    body: "Nothing is filed automatically. A Huewy team member reviews every report before it's filed.",
+    title: "A person checks every report",
+    body: "Nothing is filed automatically. Someone at Huewy reads it first.",
   },
   {
-    title: "We never ask for your password",
-    body: "You won't be asked to hand over your passwords.",
+    title: "Only Google's own channels",
+    body: "No fake accounts, no mass flagging and no made-up claims. We argue from the facts you give us.",
   },
   {
-    title: "We say no when we should",
-    body: "If a review doesn't genuinely breach the platform's policies, we won't report it, even if it hurts.",
-  },
-  {
-    title: "Month to month",
-    body: "No lock-in contracts. Cancel anytime.",
+    title: "Never your password",
+    body: "We don't ask for your Google login. A link to the review is enough.",
   },
 ];
 
 const faqs: [string, string][] = [
   [
     "Can you guarantee removal?",
-    "No, and nobody can. The platform decides. We only report reviews that appear to break its rules, and you only pay for removals that happen.",
+    "No, and nobody can. Google makes the final call. We put forward the strongest honest case we can and tell you your odds up front.",
   ],
   [
-    "How does filing work?",
-    "When Huewy flags a review, you can request a report in one tap. You then have 24 hours to cancel. A Huewy team member checks the review against that platform's policies. If it appears to breach them, they file a report through the platform's official process. If it doesn't, we decline it and let you know. You can track each report in Huewy, and the platform makes the final call.",
+    "What if the review is from a real customer?",
+    "You can still send it in. Google doesn't take reviews down just for being negative, so the odds are usually low, and we'll say so. We'll look for anything in it that may break Google's rules and make that case. We won't invent facts or say something we know isn't true.",
   ],
   [
-    "What happens to genuine negative reviews?",
-    "We won't report them. A genuine negative review, even a harsh one, doesn't break platform rules. Instead, Huewy helps you write a calm, useful reply, and regular review requests mean more of your customers get to have their say.",
+    "How does it work?",
+    "You share the link. We grade the case and show you why. Huewy writes the report, a person checks it, and we file it with Google. Then we keep checking whether the review is still up and email you when something changes.",
   ],
   [
     "Is this allowed?",
-    "Yes. Huewy uses each platform's own reporting process, the same one available to any business owner. Our review requests go to every customer, never only the happy ones, and we never offer incentives for reviews.",
+    "Yes. Anyone can report a review to Google, and we use Google's own reporting tools. You'll need to confirm that you own or manage the business and that what you've told us is true.",
   ],
   [
-    "Which platforms does Huewy cover?",
-    "At launch: Google, Yelp, Trustpilot, Tripadvisor, Airbnb and Glassdoor. We'll add more, including niche and industry-specific sites, based on what our customers need. If yours isn't listed, tell us when you join the waitlist.",
+    "Which review sites do you cover?",
+    "Google only for now. We'll look at others once Google is working well.",
   ],
   [
-    "How much will it cost?",
-    "There will be a Free plan for one location, and a Protection plan from A$199 per location per month. For older reviews, you only pay if the review is removed. Plans are month to month and you can cancel anytime. Huewy isn't live yet, so pricing is our planned launch pricing.",
-  ],
-  [
-    "When can I use Huewy?",
-    "Huewy is launching soon. Join the waitlist and we'll let you know when early access opens.",
+    "What does it cost?",
+    "It's free while we test. Later, Huewy will be a monthly subscription. We won't charge you without asking you first.",
   ],
 ];
 
@@ -123,35 +105,27 @@ function Logo() {
   );
 }
 
-/** Illustrative product preview. All names are invented. */
+/** Illustrative case. The business, reviewer and dates are made up. */
 function ProductPreview() {
   return (
     <div className="preview-wrap" aria-hidden="true">
       <div className="glow" />
       <div className="browser-window nm-preview">
-        <div className="browser-bar">
-          <i />
-          <i />
-          <i />
-          <span>app.huewy.com · Wattlebrook Bakehouse</span>
-        </div>
         <div className="nm-preview-body">
           <div className="nm-preview-head">
             <div>
-              <small>All reviews</small>
+              <small>Your case</small>
               <strong>Wattlebrook Bakehouse</strong>
             </div>
-            <span className="nm-chip">Scanned today</span>
+            <span className="hc-grade" data-tone="strong">Strong</span>
           </div>
-
-          <div className="nm-review nm-review-flagged">
+          <div className="nm-review">
             <div className="nm-review-top">
               <span className="nm-avatar">Q</span>
               <div>
                 <b>Quill Fernsby</b>
-                <small>★☆☆☆☆ · 2 days ago</small>
+                <small>★☆☆☆☆</small>
               </div>
-              <em>May breach policy</em>
             </div>
             <p>
               &ldquo;Never been here, but my mate who runs the café across the
@@ -159,44 +133,38 @@ function ProductPreview() {
             </p>
             <div className="nm-policy">
               <ShieldCheck />
-              <span>Possible conflict of interest · reviewer says they haven&apos;t visited</span>
-            </div>
-            <div className="nm-review-actions">
-              <small>A Huewy team member checks before anything is filed</small>
-              <button type="button" tabIndex={-1}>
-                Request report
-              </button>
+              <span>May break Google&apos;s fake engagement rule</span>
             </div>
           </div>
-
-          <div className="nm-review">
-            <div className="nm-review-top">
-              <span className="nm-avatar nm-avatar-soft">T</span>
-              <div>
-                <b>Tamsin Oakridge</b>
-                <small>★★☆☆☆ · 5 days ago</small>
-              </div>
-              <em className="nm-genuine">Genuine · reply</em>
-            </div>
-            <p>&ldquo;Sourdough was great but the queue took 20 minutes.&rdquo;</p>
+          <div className="nm-review hc-argument">
+            <small>The case Huewy makes</small>
+            <p>
+              The reviewer says they have never visited, and sends readers to a
+              competing café run by a friend.
+            </p>
           </div>
-        </div>
-      </div>
-      <div className="floating-note note-one">
-        <span className="note-dot green" />
-        <div>
-          <strong>Review request sent</strong>
-          <small>SMS · after every visit</small>
-        </div>
-      </div>
-      <div className="floating-note note-two">
-        <span className="note-dot purple" />
-        <div>
-          <strong>24 hours to cancel</strong>
-          <small>Then a person checks it</small>
+          <ol className="hc-track">
+            <li data-done="true"><Check /> Received</li>
+            <li data-done="true"><Check /> Graded</li>
+            <li data-done="true"><Check /> Filed with Google</li>
+            <li>Watching the listing</li>
+          </ol>
         </div>
       </div>
     </div>
+  );
+}
+
+function StartButton({ onWaitlist, className, label = "Start a case", source = "site-waitlist" }: {
+  onWaitlist: (source: string) => void;
+  className: string;
+  label?: string;
+  source?: string;
+}) {
+  return APP_URL ? (
+    <a className={className} href={APP_URL}>{label} <ArrowRight /></a>
+  ) : (
+    <button className={className} type="button" onClick={() => onWaitlist(source)}>Join the waitlist <ArrowRight /></button>
   );
 }
 
@@ -273,8 +241,6 @@ export default function HuewyLanding({ waitlistCount }: { waitlistCount: number 
     }
   };
 
-  const isAgency = waitlistSource === "agency-waitlist";
-
   return (
     <main id="top">
       <header>
@@ -284,13 +250,11 @@ export default function HuewyLanding({ waitlistCount }: { waitlistCount: number 
             <span className="nav-brand-divider" aria-hidden="true" />
             <nav className={menuOpen ? "open" : ""}>
               <a href="#how" onClick={() => setMenuOpen(false)}>How it works</a>
-              <a href="#plans" onClick={() => setMenuOpen(false)}>Plans</a>
-              <a href="#agencies" onClick={() => setMenuOpen(false)}>Agencies</a>
+              <a href="#odds" onClick={() => setMenuOpen(false)}>Your odds</a>
+              <a href="#cost" onClick={() => setMenuOpen(false)}>Cost</a>
               <a href="#faq" onClick={() => setMenuOpen(false)}>FAQs</a>
               <span className="mobile-menu-divider" aria-hidden="true" />
-              <button className="nav-cta" type="button" onClick={() => { setMenuOpen(false); openWaitlist(); }}>
-                Join the waitlist <ArrowRight />
-              </button>
+              <StartButton className="nav-cta" onWaitlist={(from) => { setMenuOpen(false); openWaitlist(from); }} />
             </nav>
             <button
               className="menu-button"
@@ -309,104 +273,47 @@ export default function HuewyLanding({ waitlistCount }: { waitlistCount: number 
         <div className="container hero-grid">
           <div className="hero-copy">
             <div className="eyebrow">
-              <span /> Launching soon · Early access
+              <span /> {APP_URL ? "Free while we test" : "Opening soon · Free while we test"}
             </div>
             <h1>
-              More genuine reviews.
+              Got an unfair Google review?
               <br />
-              <em>Fewer fake and abusive ones.</em>
+              <em>We&apos;ll fight it for you.</em>
             </h1>
             <p className="lead nm-lead">
-              Huewy asks every customer for a review, and reports the reviews
-              that break the rules.
+              Share the link. Huewy shows you your odds, writes the strongest
+              honest case and reports it to Google for you.
             </p>
             <p className="nm-guarantee" role="note">
               <ShieldCheck aria-hidden="true" />
-              <span>Removal is never guaranteed — the platform decides.</span>
+              <span>Removal is never guaranteed. Google makes the final call.</span>
             </p>
             <div className="hero-waitlist-row">
-              <button className="button primary" type="button" onClick={() => openWaitlist()}>
-                Join the waitlist for early access <ArrowRight />
-              </button>
+              <StartButton className="button primary" onWaitlist={openWaitlist} />
               <span>
-                {waitlistCount >= 50 ? (
+                {!APP_URL && waitlistCount >= 50 ? (
                   <>Join <span className="text-[#7B61FF]">{waitlistCount.toLocaleString("en-AU")}</span> business owners</>
                 ) : (
-                  <>Be one of the first to join</>
+                  <>For Australian businesses</>
                 )}
               </span>
             </div>
           </div>
           <div className="hero-visual">
             <ProductPreview />
-            <p className="nm-preview-caption">Illustrative preview. Names are made up. Huewy isn&apos;t live yet.</p>
-            <div className="hero-platforms" role="list" aria-label="Platforms Huewy covers at launch">
-              {platforms.map((platform) => (
-                <span
-                  role="listitem"
-                  className={`hero-platform${platform.live ? "" : " is-soon"}`}
-                  key={platform.slug}
-                  title={platform.name}
-                >
-                  <img src={`/platforms/${platform.slug}.svg`} alt={platform.name} />
-                </span>
-              ))}
-            </div>
-            <p className="nm-preview-caption">
-              Launching on Google, Yelp, Trustpilot, Tripadvisor, Airbnb and Glassdoor. More platforms to follow.
-            </p>
+            <p className="nm-preview-caption">An example case. The business, reviewer and case are made up.</p>
           </div>
         </div>
       </section>
 
-      {/* 2. Two pillars */}
-      <section className="nm-section nm-pillars-section" id="features">
-        <div className="container">
-          <div className="section-kicker nm-center">What Huewy does</div>
-          <h2 className="nm-h2 nm-center">
-            Two jobs, <span>done properly.</span>
-          </h2>
-          <div className="nm-pillars">
-            <article className="nm-pillar">
-              <div className="nm-pillar-icon"><Send /></div>
-              <h3>Get more reviews</h3>
-              <p>
-                Huewy asks every customer for a review, automatically, so your
-                rating reflects the people you actually serve.
-              </p>
-              <ul className="nm-list">
-                <li><QrCode /> Review requests by link, QR code, SMS and email</li>
-                <li><Smartphone /> Sent to every customer, not just the happy ones</li>
-                <li><MessageSquareText /> AI-drafted replies you can edit before posting</li>
-                <li><Check /> No incentives, ever. Review platforms don&apos;t allow it</li>
-              </ul>
-            </article>
-            <article className="nm-pillar">
-              <div className="nm-pillar-icon"><Flag /></div>
-              <h3>Report the ones that break the rules</h3>
-              <p>
-                Huewy watches your reviews across platforms and flags the ones
-                that may breach policy, like fake or abusive reviews.
-              </p>
-              <ul className="nm-list">
-                <li><Search /> Flags reviews that may breach platform policies</li>
-                <li><Flag /> Request a report in one tap, with 24 hours to cancel</li>
-                <li><UserCheck /> A Huewy team member checks and files every report</li>
-                <li><Check /> You pay only if it&apos;s removed, or it&apos;s included in your plan</li>
-              </ul>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. How it works */}
+      {/* 2. How it works */}
       <section className="nm-section nm-how" id="how">
         <div className="container">
           <div className="section-kicker nm-center">How it works</div>
           <h2 className="nm-h2 nm-center">
-            Five steps, <span>with a person in the loop.</span>
+            Four steps. <span>You only do the first.</span>
           </h2>
-          <ol className="nm-steps">
+          <ol className="nm-steps hc-four">
             {steps.map((step, i) => {
               const Icon = step.icon;
               return (
@@ -421,65 +328,54 @@ export default function HuewyLanding({ waitlistCount }: { waitlistCount: number 
               );
             })}
           </ol>
+        </div>
+      </section>
+
+      {/* 3. Odds */}
+      <section className="nm-section" id="odds">
+        <div className="container">
+          <div className="section-kicker nm-center">Your odds</div>
+          <h2 className="nm-h2 nm-center">
+            You&apos;ll know where you stand, <span>and it&apos;s your call.</span>
+          </h2>
+          <ul className="hc-grades">
+            {grades.map((g) => (
+              <li key={g.name}>
+                <span className="hc-grade" data-tone={g.tone}>{g.name}</span>
+                <p>{g.body}</p>
+              </li>
+            ))}
+          </ul>
           <p className="nm-honest">
-            <strong>The platform decides.</strong> Huewy reports reviews that appear to
-            break the platform&apos;s rules. We can&apos;t make any platform remove anything,
-            and we don&apos;t report reviews just because they&apos;re negative.
+            Most negative reviews are hard to shift. Google acts on reviews that
+            break its rules, not ones that are only unfair. We&apos;d rather tell
+            you that now than after you&apos;ve paid someone.
           </p>
         </div>
       </section>
 
-      {/* 4. Plans */}
-      <section className="nm-section nm-plans-section" id="plans">
+      {/* 4. Cost */}
+      <section className="nm-section nm-plans-section" id="cost">
         <div className="container">
-          <div className="section-kicker nm-center">Plans · Launching soon</div>
+          <div className="section-kicker nm-center">Cost</div>
           <h2 className="nm-h2 nm-center">
-            Simple plans, <span>month to month.</span>
+            Free <span>while we test.</span>
           </h2>
-          <div className="nm-plans">
-            <article className="nm-plan">
-              <div className="nm-plan-head">
-                <h3>Free</h3>
-                <span className="nm-chip">Early access</span>
-              </div>
-              <div className="nm-price">A$0</div>
-              <p className="nm-plan-sub">For one location getting started.</p>
-              <ul className="nm-list">
-                <li><Check /> One location</li>
-                <li><Check /> Google reviews only</li>
-                <li><Check /> Weekly scan</li>
-                <li><Check /> Policy check on new reviews</li>
-                <li><Check /> Alerts</li>
-              </ul>
-              <p className="nm-plan-note">Filing a report needs an upgrade.</p>
-              <button className="button nm-outline-button" type="button" onClick={() => openWaitlist("plan-free")}>
-                Join the waitlist
-              </button>
-            </article>
-            <article className="nm-plan nm-plan-featured">
-              <div className="nm-plan-head">
-                <h3>Protection</h3>
-                <span className="nm-chip">Early access</span>
-              </div>
-              <div className="nm-price">
-                <small>from</small> A$199
-              </div>
-              <p className="nm-plan-sub">per location per month</p>
-              <ul className="nm-list">
-                <li><Check /> Daily scans and instant alerts</li>
-                <li><Check /> Reporting of new reviews that may breach policy, within a fair-use limit</li>
-                <li><Check /> AI-drafted replies</li>
-                <li><Check /> Review requests to every customer</li>
-              </ul>
-              <p className="nm-plan-note">Older reviews: pay only if removed.</p>
-              <button className="button primary" type="button" onClick={() => openWaitlist("plan-protection")}>
-                Join the waitlist <ArrowRight />
-              </button>
-            </article>
-          </div>
+          <article className="nm-plan nm-plan-featured hc-plan">
+            <div className="nm-price">A$0</div>
+            <p className="nm-plan-sub">No card needed.</p>
+            <ul className="nm-list">
+              <li><Check /> Google reviews</li>
+              <li><Check /> Your case graded, with the reason why</li>
+              <li><Check /> A report written, checked and filed for you</li>
+              <li><Check /> Updates by email</li>
+            </ul>
+            <StartButton className="button primary" onWaitlist={openWaitlist} source="plan-free" />
+          </article>
           <p className="nm-plans-footnote">
-            Month to month. Cancel anytime. Huewy isn&apos;t live yet. These are
-            planned launch plans for early access.
+            Places are limited, because a person checks every case. Later, Huewy
+            will be a monthly subscription. We won&apos;t charge you without
+            asking you first.
           </p>
         </div>
       </section>
@@ -489,11 +385,9 @@ export default function HuewyLanding({ waitlistCount }: { waitlistCount: number 
         <div className="container">
           <div className="section-kicker">Why Huewy</div>
           <h2>
-            The careful way to
-            <br />
-            <span>look after your reviews.</span>
+            On your side, <span>and straight with you.</span>
           </h2>
-          <div className="nm-why-grid">
+          <div className="nm-why-grid hc-four">
             {whyItems.map((item, i) => (
               <div key={item.title}>
                 <b>0{i + 1}</b>
@@ -505,34 +399,7 @@ export default function HuewyLanding({ waitlistCount }: { waitlistCount: number 
         </div>
       </section>
 
-      {/* 6. Agencies */}
-      <section className="nm-section nm-agencies" id="agencies">
-        <div className="container">
-          <div className="nm-agency-box">
-            <div>
-              <div className="section-kicker">For agencies</div>
-              <h2 className="nm-h2">
-                Refer clients, <span>earn recurring commission.</span>
-              </h2>
-              <p>
-                If you look after marketing or listings for local businesses,
-                you can refer them to Huewy and earn a commission for as long as
-                they stay. The partner program opens with early access.
-              </p>
-            </div>
-            <div className="nm-agency-actions">
-              <button className="button dark-button" type="button" onClick={() => openWaitlist("agency-waitlist")}>
-                Join as an agency <ArrowRight />
-              </button>
-              <a className="nm-text-link" href={`mailto:${CONTACT_EMAIL}?subject=Huewy%20agency%20partners`}>
-                <Mail aria-hidden="true" /> {CONTACT_EMAIL}
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. FAQ */}
+      {/* 6. FAQ */}
       <section className="faq" id="faq">
         <div className="container">
           <div className="section-kicker">FAQs</div>
@@ -551,27 +418,19 @@ export default function HuewyLanding({ waitlistCount }: { waitlistCount: number 
       <section className="cta" id="waitlist">
         <div className="container cta-box">
           <img className="cta-logo-mark" src={HUEWY_ICON} alt="Huewy logo mark" />
-          <div className="section-kicker">Launching soon</div>
-          <h2>Get early access.</h2>
+          <div className="section-kicker">{APP_URL ? "Free while we test" : "Opening soon"}</div>
+          <h2>{APP_URL ? "Send us the review." : "Be first in."}</h2>
           <p>
-            Huewy is opening early access to a small group of Australian
-            businesses.
+            {APP_URL
+              ? "Paste the link and we'll take it from there."
+              : "Leave your email and we'll tell you when you can send in your first review."}
           </p>
-          <div className="waitlist-count">
-            {waitlistCount >= 50 ? (
-              <>Join <span className="text-[#7B61FF]">{waitlistCount.toLocaleString("en-AU")}</span> business owners on the waitlist</>
-            ) : (
-              <>Be one of the first businesses on the waitlist.</>
-            )}
-          </div>
-          <button className="button dark-button waitlist-open-button" type="button" onClick={() => openWaitlist()}>
-            Join the waitlist <ArrowRight />
-          </button>
-          <small>No spam. Just the launch note. Removal is never guaranteed.</small>
+          <StartButton className="button dark-button waitlist-open-button" onWaitlist={openWaitlist} />
+          <small>{APP_URL ? "" : "No spam. Just the launch note. "}Removal is never guaranteed. Google makes the final call.</small>
         </div>
       </section>
 
-      {/* 8. Footer */}
+      {/* 7. Footer */}
       <footer>
         <div className="container footer-inner">
           <Logo />
@@ -583,7 +442,7 @@ export default function HuewyLanding({ waitlistCount }: { waitlistCount: number 
           </div>
         </div>
         <p className="container nm-trademarks">
-          Google, Yelp, Trustpilot, Tripadvisor, Airbnb and Glassdoor are trademarks of their owners. Huewy is not affiliated with or endorsed by them.
+          Google is a trademark of Google LLC. Huewy is not affiliated with or endorsed by Google.
         </p>
       </footer>
 
@@ -592,15 +451,15 @@ export default function HuewyLanding({ waitlistCount }: { waitlistCount: number 
           <div className="waitlist-modal" role="dialog" aria-modal="true" aria-labelledby="waitlist-title" ref={waitlistDialogRef}>
             <button className="waitlist-modal-close" type="button" aria-label="Close dialog" onClick={closeWaitlist} ref={waitlistCloseRef}><X /></button>
             {waitlistSubmitted ? (
-              <div className="waitlist-success"><h2 id="waitlist-title">Thanks — you&apos;re on the list.</h2><p>We&apos;ll be in touch when early access opens.</p><button className="button dark-button" type="button" onClick={closeWaitlist}>Close</button></div>
+              <div className="waitlist-success"><h2 id="waitlist-title">Thanks, you&apos;re on the list.</h2><p>We&apos;ll email you when Huewy opens.</p><button className="button dark-button" type="button" onClick={closeWaitlist}>Close</button></div>
             ) : (
               <form onSubmit={submitWaitlist}>
-                <div className="section-kicker">{isAgency ? "Agency partners" : "Early access"}</div>
-                <h2 id="waitlist-title">{isAgency ? "Join the agency waitlist" : "Join the Huewy waitlist"}</h2>
-                <p>We&apos;ll let you know when early access opens.</p>
+                <div className="section-kicker">Opening soon</div>
+                <h2 id="waitlist-title">Join the Huewy waitlist</h2>
+                <p>We&apos;ll email you when you can send in your first review.</p>
                 <label>First Name <span>(optional)</span><input value={waitlist.firstName} onChange={(e) => setWaitlist({ ...waitlist, firstName: e.target.value })} /></label>
                 <label>Last Name <span>(optional)</span><input value={waitlist.lastName} onChange={(e) => setWaitlist({ ...waitlist, lastName: e.target.value })} /></label>
-                <label>{isAgency ? "Agency" : "Company"} <span>(optional)</span><input value={waitlist.company} onChange={(e) => setWaitlist({ ...waitlist, company: e.target.value })} /></label>
+                <label>Business <span>(optional)</span><input value={waitlist.company} onChange={(e) => setWaitlist({ ...waitlist, company: e.target.value })} /></label>
                 <label>Business email <input required type="email" value={waitlist.email} onChange={(e) => setWaitlist({ ...waitlist, email: e.target.value })} /></label>
                 <label>Feedback or questions <span>(optional)</span><textarea rows={4} value={waitlist.message} onChange={(e) => setWaitlist({ ...waitlist, message: e.target.value })} /></label>
                 {waitlistError && <p role="alert" style={{ color: "#c53030", fontSize: 13, margin: "0 0 8px" }}>{waitlistError}</p>}
